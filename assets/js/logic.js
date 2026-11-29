@@ -57,13 +57,21 @@
       .sort((a, b) => (b.isOpen - a.isOpen) || (a.priceMin - b.priceMin) || a.name.localeCompare(b.name));
   }
 
+  /* Jarak garis lurus (haversine) dalam km; jarak lewat jalan lebih jauh. */
+  function distKm(a, b) {
+    const r = x => x * Math.PI / 180, h = Math.sin(r(b[0] - a[0]) / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(r(b[1] - a[1]) / 2) ** 2;
+    return 12742 * Math.asin(Math.sqrt(h));
+  }
+  function nearest(places, pos) { return places.map(p => ({ ...p, km: distKm(pos, p.pos) })).sort((a, b) => a.km - b.km); }
+  function fmtKm(km) { const m = Math.round(km * 100) * 10; return m < 1000 ? m + ' m' : km.toFixed(1).replace('.', ',') + ' km'; }
+
   function activeChips(f) {
     const rp = n => 'Rp ' + Number(n).toLocaleString('id-ID');
     const c = [];
     if (f.q) c.push({ key: 'q', label: '“' + f.q + '”' });
     if (f.category && f.category !== 'Semua') c.push({ key: 'category', label: f.category });
     if (f.area && f.area !== 'Semua') c.push({ key: 'area', label: f.area });
-    if (f.min != null || f.max != null) c.push({ key: 'price', label: (f.min != null ? rp(f.min) : 'Rp 0') + '–' + (f.max != null ? rp(f.max) : '…') });
+    if (f.min != null || f.max != null) c.push({ key: 'price', label: (f.min != null ? rp(f.min) : 'Rp 0') + ' - ' + (f.max != null ? rp(f.max) : '…') });
     if (f.status && f.status !== 'Semua') c.push({ key: 'status', label: 'Menu ' + (f.status === 'BELUM' ? 'belum terkonfirmasi' : f.status) });
     if (f.promo) c.push({ key: 'promo', label: 'Sedang promo' });
     if (f.openNow) c.push({ key: 'openNow', label: 'Buka sekarang' });
@@ -73,16 +81,17 @@
   function mapsQuery(p) { return (p.name + ', ' + p.address.replace(/\s*\(.*?\)\s*/g, ' ')).replace(/\s+/g, ' ').trim(); }
   function dirUrl(p) { return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(mapsQuery(p)); }
   function embedUrl(p) { return 'https://maps.google.com/maps?q=' + encodeURIComponent(mapsQuery(p)) + '&z=16&output=embed'; } // tanpa API key
+  function reviewUrl(p) { return p.cid ? 'https://www.google.com/maps?cid=' + p.cid : searchUrl(p); } // tempat baru belum punya cid
   function searchUrl(p) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapsQuery(p)); }
 
   const COLS = ['Nama', 'Kategori', 'Label', 'Alamat', 'Area', 'Jam buka', 'Harga per orang', 'Harga mulai (Rp)', 'Rating Google', 'Telepon', 'Link Google Maps', 'Petunjuk arah', 'Sumber data'];
-  const rowsFor = list => list.map(p => [p.name, p.category, p.label, p.address, p.area, p.open + '–' + p.close, p.priceText, p.priceMin,
-    p.rating + ' (' + p.ratingCount + ' ulasan)', p.phone || '', searchUrl(p), dirUrl(p), p.source]);
+  const rowsFor = list => list.map(p => [p.name, p.category, p.label, p.address, p.area, p.open + ' - ' + p.close, p.priceText, p.priceMin,
+    p.rating ? p.rating + ' (' + p.ratingCount + ' ulasan)' : '', p.phone || '', searchUrl(p), dirUrl(p), p.source]);
   const csvCell = v => { const s = String(v ?? ''); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const csv = rows => '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n'; // BOM agar Excel membaca UTF-8
   function toCsv(list) { return csv([COLS, ...rowsFor(list)]); }
 
-  /* Rute ½ hari: jam tiba/selesai dari jam mulai + perjalanan + lama di tempat; tandai tempat yang tutup saat dikunjungi. */
+  /* Rute: jam tiba/selesai dari jam mulai + perjalanan + lama di tempat; tandai tempat yang tutup saat dikunjungi. */
   const fmtMin = t => { t = ((t % 1440) + 1440) % 1440; return String(Math.floor(t / 60)).padStart(2, '0') + '.' + String(t % 60).padStart(2, '0'); };
   function planRoute(route, places) {
     let t = toMin(route.start);
@@ -98,18 +107,21 @@
     return 'https://www.google.com/maps/dir/?api=1&destination=' + q[q.length - 1] + (q.length > 1 ? '&waypoints=' + q.slice(0, -1).join('%7C') : '');
   }
   // rute bebas: nama tempat katalog diganti alamat lengkapnya; teks lain dipakai apa adanya; tanpa asal = lokasi pengguna
+  function placeQuery(v, places) { const p = places.find(x => x.name.toLowerCase() === v.trim().toLowerCase()); return encodeURIComponent(p ? mapsQuery(p) : v.trim()); }
   function customRouteUrl(from, to, places) {
-    const q = v => { const p = places.find(x => x.name.toLowerCase() === v.trim().toLowerCase()); return p ? mapsQuery(p) : v.trim(); };
-    return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q(to)) + (from.trim() ? '&origin=' + encodeURIComponent(q(from)) : '');
+    return 'https://www.google.com/maps/dir/?api=1&destination=' + placeQuery(to, places) + (from.trim() ? '&origin=' + placeQuery(from, places) : '');
+  }
+  function routeEmbedUrl(from, to, places) { // tanpa API key; tanpa asal hanya menampilkan tujuan
+    return 'https://maps.google.com/maps?' + (from.trim() ? 'saddr=' + placeQuery(from, places) + '&daddr=' : 'q=') + placeQuery(to, places) + '&output=embed';
   }
   const ROUTE_COLS = ['Urutan', 'Nama', 'Alamat', 'Perjalanan dari sebelumnya (menit)', 'Tiba', 'Selesai', 'Lama di tempat (menit)', 'Jam buka', 'Link Google Maps'];
   function routeCsv(route, plan) {
     return csv([[route.name], ROUTE_COLS, ...plan.map(s => [s.n, s.p.name, s.p.address, s.travel, fmtMin(s.arrive), fmtMin(s.leave), s.stay,
-      s.p.open + '–' + s.p.close + (s.openOk ? '' : ' (TUTUP saat jam kunjungan)'), searchUrl(s.p)]),
+      s.p.open + ' - ' + s.p.close + (s.openOk ? '' : ' (TUTUP saat jam kunjungan)'), searchUrl(s.p)]),
       [], ['Rute lengkap', routeUrl(plan)], ['Catatan', 'Waktu perjalanan perkiraan; cek di Google Maps.']]);
   }
   function toTsv(list) { return [COLS, ...rowsFor(list)].map(r => r.map(v => String(v ?? '').replace(/[\t\n]/g, ' ')).join('\t')).join('\n'); }
 
-  const api = { toMin, isOpenAt, nowWib, matchesQuery, matchesCategory, validatePrice, applyFilters, recommend, activeChips, dirUrl, searchUrl, embedUrl, toCsv, toTsv, COLS, fmtMin, planRoute, routeUrl, routeCsv, customRouteUrl };
+  const api = { toMin, isOpenAt, nowWib, matchesQuery, matchesCategory, validatePrice, applyFilters, recommend, distKm, nearest, fmtKm, activeChips, dirUrl, reviewUrl, searchUrl, embedUrl, toCsv, toTsv, COLS, fmtMin, planRoute, routeUrl, routeCsv, customRouteUrl, routeEmbedUrl };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SR = api;
 })(typeof window !== 'undefined' ? window : globalThis);
