@@ -81,12 +81,12 @@
   function mapsQuery(p) { return (p.name + ', ' + p.address.replace(/\s*\(.*?\)\s*/g, ' ')).replace(/\s+/g, ' ').trim(); }
   function dirUrl(p) { return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(mapsQuery(p)); }
   function embedUrl(p) { return 'https://maps.google.com/maps?q=' + encodeURIComponent(mapsQuery(p)) + '&z=16&output=embed'; } // tanpa API key
-  function reviewUrl(p) { return p.cid ? 'https://www.google.com/maps?cid=' + p.cid : searchUrl(p); } // tempat baru belum punya cid
+  function reviewUrl(p) { return 'https://www.google.com/maps?cid=' + p.cid; }
   function searchUrl(p) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapsQuery(p)); }
 
   const COLS = ['Nama', 'Kategori', 'Label', 'Alamat', 'Area', 'Jam buka', 'Harga per orang', 'Harga mulai (Rp)', 'Rating Google', 'Telepon', 'Link Google Maps', 'Petunjuk arah', 'Sumber data'];
   const rowsFor = list => list.map(p => [p.name, p.category, p.label, p.address, p.area, p.open + ' - ' + p.close, p.priceText, p.priceMin,
-    p.rating ? p.rating + ' (' + p.ratingCount + ' ulasan)' : '', p.phone || '', searchUrl(p), dirUrl(p), p.source]);
+    p.rating + ' (' + p.ratingCount + ' ulasan)', p.phone || '', searchUrl(p), dirUrl(p), p.source]);
   const csvCell = v => { const s = String(v ?? ''); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const csv = rows => '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n'; // BOM agar Excel membaca UTF-8
   function toCsv(list) { return csv([COLS, ...rowsFor(list)]); }
