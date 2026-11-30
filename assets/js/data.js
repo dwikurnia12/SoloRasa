@@ -15,14 +15,10 @@ window.SOLORASA_DATA = {
       hero: 'assets/img/selat-warung.webp', heroAlt: 'Bagian dalam Warung Selat Mbak Lies dengan hiasan gantung',
       source: 'Google Maps; detik.com', porsi: 'Semua menu 1 porsi.',
       menu: [
-        { name: 'Selat Solo (bistik jawa)', img: 'assets/img/menu/selat-selat-solo.webp', price: '± Rp 25.000', desc: 'Daging sapi, telur, sayur, kuah manis · 1 porsi', status: 'READY', info: 'Perpaduan bistik Belanda dan selera Jawa. Daging sapi disiram kuah encer manis-asam dari kecap, cuka, dan pala, disajikan dengan sayuran rebus, kentang, dan saus mustard.' },
-        { name: 'Selat galantine', img: 'assets/img/menu/selat-selat-galantin.webp', price: null, desc: 'Galantine daging dengan kuah selat · 1 porsi', status: 'HABIS', info: 'Galantine adalah daging cincang yang dibentuk gulungan lalu dikukus dan diiris. Disajikan seperti selat: kuah manis, sayuran, dan telur.' },
-        { name: 'Sup matahari', img: 'assets/img/menu/selat-sup-matahari.webp', price: null, desc: 'Sup ayam dan sayur dalam telur dadar · 1 porsi', status: 'READY', info: 'Dinamai dari bentuknya: telur dadar tipis membungkus isian ayam dan sayur, dikukus dalam mangkuk lalu dibalik sehingga mirip matahari, kemudian disiram kaldu bening.' },
-        { name: 'Gado-gado', img: 'assets/img/menu/selat-gado-gado.webp', price: null, desc: 'Sayur rebus dengan saus kacang · 1 porsi', status: 'BELUM', info: 'Sayuran rebus, tahu, tempe, dan telur yang disiram saus kacang, biasanya dengan kerupuk. Mengandung kacang tanah.' },
-        { name: 'Timlo', img: 'assets/img/menu/selat-timlo.webp', price: null, desc: 'Sup kuah bening · 1 porsi', status: 'BELUM' },
-        { name: 'Sup manten', img: 'assets/img/menu/selat-sup-manten.webp', price: null, desc: 'Sup kuah bening · 1 porsi', status: 'BELUM' },
-        { name: 'Setup makaroni', img: 'assets/img/menu/selat-setup-makaroni.webp', price: null, desc: 'Makaroni berkuah · 1 porsi', status: 'BELUM' },
-        { name: 'Tahu acar', img: 'assets/img/menu/selat-tahu-acar.webp', price: null, desc: 'Tahu dengan acar · 1 porsi', status: 'BELUM' }
+        { name: 'Selat Solo (bistik jawa)', img: 'assets/img/selat.webp', price: '± Rp 25.000', desc: 'Daging sapi, telur, sayur, kuah manis · 1 porsi', status: 'READY', info: 'Perpaduan bistik Belanda dan selera Jawa. Daging sapi disiram kuah encer manis-asam dari kecap, cuka, dan pala, disajikan dengan sayuran rebus, kentang, dan saus mustard.' },
+        { name: 'Selat galantine', price: null, desc: 'Galantine daging dengan kuah selat · 1 porsi', status: 'HABIS', info: 'Galantine adalah daging cincang yang dibentuk gulungan lalu dikukus dan diiris. Disajikan seperti selat: kuah manis, sayuran, dan telur.' },
+        { name: 'Sup matahari', price: null, desc: 'Sup ayam dan sayur dalam telur dadar · 1 porsi', status: 'READY', info: 'Dinamai dari bentuknya: telur dadar tipis membungkus isian ayam dan sayur, dikukus dalam mangkuk lalu dibalik sehingga mirip matahari, kemudian disiram kaldu bening.' },
+        { name: 'Gado-gado', price: null, desc: 'Sayur rebus dengan saus kacang · 1 porsi', status: 'BELUM', info: 'Sayuran rebus, tahu, tempe, dan telur yang disiram saus kacang, biasanya dengan kerupuk. Mengandung kacang tanah.' }
       ]
     },
     {
@@ -34,8 +30,7 @@ window.SOLORASA_DATA = {
       img: 'assets/img/nasi-liwet.webp', imgAlt: 'Nasi liwet dengan suwiran ayam dan areh di atas daun pisang',
       hero: 'assets/img/nasi-liwet-warung.webp', heroAlt: 'Suasana lapak Nasi Liwet Wongso Lemu pada malam hari, beberapa orang berkebaya duduk di belakang etalase lauk',
       source: 'Google Maps (lokasi, rating, jam buka); mojok.co (harga, jam tutup)', porsi: '1 porsi.',
-      menu: [ { name: 'Nasi liwet suwir ayam', img: 'assets/img/menu/liwet-nasi-liwet-ayam-suwir.webp', price: null, desc: 'Nasi gurih, suwir ayam, labu siam, telur, areh · 1 porsi', status: 'READY', info: 'Nasi liwet khas Solo dimasak dengan santan, daun salam, dan serai sehingga gurih. Disajikan di atas daun pisang dengan sayur labu siam, suwiran ayam, telur, dan areh (santan kental yang dimasak).' },
-        { name: 'Nasi liwet telur & ayam paha bawah', img: 'assets/img/menu/liwet-nasi-liwet-telur-ayam-paha-bawah.webp', price: null, desc: 'Nasi liwet dengan telur dan ayam paha bawah · 1 porsi', status: 'BELUM' } ]
+      menu: [ { name: 'Nasi liwet suwir ayam', img: 'assets/img/nasi-liwet.webp', price: null, desc: 'Nasi gurih, suwir ayam, labu siam, telur, areh · 1 porsi', status: 'READY', info: 'Nasi liwet khas Solo dimasak dengan santan, daun salam, dan serai sehingga gurih. Disajikan di atas daun pisang dengan sayur labu siam, suwiran ayam, telur, dan areh (santan kental yang dimasak).' } ]
     },
     {
       id: 'serabi-notosuman', name: 'Serabi Notosuman', category: 'Jajanan', label: 'Legend', dish: 'Serabi',
@@ -46,9 +41,8 @@ window.SOLORASA_DATA = {
       img: 'assets/img/serabi.webp', imgAlt: 'Tumpukan serabi Notosuman dengan pinggiran renyah',
       source: 'Google Maps (Ny. Lidia)', porsi: 'Dijual per biji atau per kotak.',
       menu: [
-        { name: 'Serabi original', img: 'assets/img/menu/serabi-serabi-original.webp', price: null, desc: 'Serabi santan, dijual per biji atau per kotak', status: 'READY', info: 'Serabi Solo dibuat dari tepung beras dan santan, dimasak di wajan tanah liat kecil. Bagian tengahnya lembut, pinggirannya tipis dan renyah, lalu digulung daun pisang.' },
-        { name: 'Serabi cokelat', img: 'assets/img/menu/serabi-serabi-cokelat.webp', price: null, desc: 'Serabi santan dengan taburan cokelat', status: 'HABIS', info: 'Serabi santan yang sama dengan taburan cokelat di atasnya, rasanya lebih manis.' },
-        { name: 'Serabi campur', img: 'assets/img/menu/serabi-serabi-campur.webp', price: null, desc: 'Serabi aneka rasa · per kotak', status: 'BELUM' }
+        { name: 'Serabi original', img: 'assets/img/serabi.webp', price: null, desc: 'Serabi santan, dijual per biji atau per kotak', status: 'READY', info: 'Serabi Solo dibuat dari tepung beras dan santan, dimasak di wajan tanah liat kecil. Bagian tengahnya lembut, pinggirannya tipis dan renyah, lalu digulung daun pisang.' },
+        { name: 'Serabi cokelat', price: null, desc: 'Serabi santan dengan taburan cokelat', status: 'HABIS', info: 'Serabi santan yang sama dengan taburan cokelat di atasnya, rasanya lebih manis.' }
       ]
     },
     {
@@ -60,10 +54,7 @@ window.SOLORASA_DATA = {
       img: 'assets/img/timlo.webp', imgAlt: 'Semangkuk timlo Sastro berkuah bening dengan sosis solo, telur, dan jeroan',
       hero: 'assets/img/timlo-warung.webp', heroAlt: 'Gerobak warung Timlo Sastro dengan tumpukan mangkuk dan dua penjual berkaus putih',
       source: 'Google Maps (Timlo Sastro 1)', porsi: '1 porsi.',
-      menu: [ { name: 'Timlo komplit', img: 'assets/img/menu/timlo-timlo-komplit.webp', price: null, desc: 'Kuah bening, sosis solo, telur pindang, hati ampela · 1 porsi', status: 'BELUM', info: 'Sup kuah bening dari kaldu ayam dengan bumbu ringan. Isinya sosis solo (dadar gulung berisi daging), telur pindang, serta hati dan ampela; biasanya dimakan dengan nasi.' },
-        { name: 'Timlo sosis telur', img: 'assets/img/menu/timlo-timlo-sosis-telur.webp', price: null, desc: 'Kuah bening, sosis solo, telur · 1 porsi', status: 'BELUM' },
-        { name: 'Timlo sosis ati ampela', img: 'assets/img/menu/timlo-timlo-sosis-ati-ampela.webp', price: null, desc: 'Kuah bening, sosis solo, hati ampela · 1 porsi', status: 'BELUM' },
-        { name: 'Sosis kuah', img: 'assets/img/menu/timlo-sosis-kuah.webp', price: null, desc: 'Sosis solo dengan kuah bening · 1 porsi', status: 'BELUM' }  ]
+      menu: [ { name: 'Timlo komplit', img: 'assets/img/timlo.webp', price: null, desc: 'Kuah bening, sosis solo, telur pindang, hati ampela · 1 porsi', status: 'BELUM', info: 'Sup kuah bening dari kaldu ayam dengan bumbu ringan. Isinya sosis solo (dadar gulung berisi daging), telur pindang, serta hati dan ampela; biasanya dimakan dengan nasi.' } ]
     },
     {
       id: 'sate-pak-manto', name: 'Sate Kambing & Tengkleng Pak Manto', category: 'Makanan Berat', label: 'Favorit', dish: 'Sate & tengkleng',
@@ -74,16 +65,16 @@ window.SOLORASA_DATA = {
       img: 'assets/img/sate.webp', imgAlt: 'Sate buntel kambing disajikan dengan irisan bawang dan kubis',
       source: 'Wanderlog (alamat & rating Google Maps); kumparan.com (jam buka); Espos/Solopos 12 Mar 2023 (menu & harga, bisa sudah naik)', porsi: 'Per porsi; tengkleng cukup untuk 2 - 3 orang. Sate bisa dibeli per tusuk.',
       menu: [
-        { group: 'Bakaran', name: 'Sate buntel', img: 'assets/img/menu/sate-sate-buntel.webp', price: 'Rp 65.000', desc: 'Daging kambing cincang dibakar, kecap & lalapan · 1 porsi (per tusuk Rp 22.000)', status: 'READY', info: 'Daging kambing cincang halus yang dibalut lemak, ditusuk besar, lalu dibakar dengan bumbu khusus. Disajikan dengan kecap manis dan lalapan.' },
-        { group: 'Bakaran', name: 'Sate kambing 10 tusuk', img: 'assets/img/menu/sate-sate-kambing-biasa.webp', price: 'Rp 65.000', desc: 'Daging kambing muda bakar, kecap & lalapan · 10 tusuk (5 tusuk Rp 30.000, 15 tusuk Rp 90.000)', status: 'READY', info: 'Potongan daging kambing muda dibakar dengan racikan bumbu khusus, lalu disajikan dengan kecap manis dan lalapan.' },
+        { group: 'Bakaran', name: 'Sate buntel', img: 'assets/img/sate.webp', price: 'Rp 65.000', desc: 'Daging kambing cincang dibakar, kecap & lalapan · 1 porsi (per tusuk Rp 22.000)', status: 'READY', info: 'Daging kambing cincang halus yang dibalut lemak, ditusuk besar, lalu dibakar dengan bumbu khusus. Disajikan dengan kecap manis dan lalapan.' },
+        { group: 'Bakaran', name: 'Sate kambing 10 tusuk', price: 'Rp 65.000', desc: 'Daging kambing muda bakar, kecap & lalapan · 10 tusuk (5 tusuk Rp 30.000, 15 tusuk Rp 90.000)', status: 'READY', info: 'Potongan daging kambing muda dibakar dengan racikan bumbu khusus, lalu disajikan dengan kecap manis dan lalapan.' },
         { group: 'Bakaran', name: 'Sate campur buntel', price: 'Rp 65.000', desc: '2 tusuk buntel + 3 tusuk daging · 1 porsi', status: 'READY', info: 'Pilihan untuk yang ingin mencoba keduanya: dua tusuk sate buntel dan tiga tusuk sate daging dalam satu piring.' },
-        { group: 'Masakan kambing', name: 'Tengkleng rica', img: 'assets/img/menu/sate-tengkleng-rica.webp', price: 'Rp 65.000', desc: 'Tulang kambing muda berbumbu rica pedas manis · 1 porsi', status: 'READY', info: 'Menu andalan Pak Manto: tulang dan iga kambing muda yang masih berdaging dimasak dengan bumbu rica-rica pedas manis. Porsinya besar, cocok dimakan beramai-ramai.' },
+        { group: 'Masakan kambing', name: 'Tengkleng rica', price: 'Rp 65.000', desc: 'Tulang kambing muda berbumbu rica pedas manis · 1 porsi', status: 'READY', info: 'Menu andalan Pak Manto: tulang dan iga kambing muda yang masih berdaging dimasak dengan bumbu rica-rica pedas manis. Porsinya besar, cocok dimakan beramai-ramai.' },
         { group: 'Masakan kambing', name: 'Tengkleng segar', price: 'Rp 65.000', desc: 'Tulang kambing muda berkuah kaldu · 1 porsi', status: 'READY', info: 'Versi berkuah dari tengkleng: tulang kambing muda direbus dan disajikan dengan kuah kaldu yang gurih, tidak pedas.' },
-        { group: 'Masakan kambing', name: 'Sumsum rica', img: 'assets/img/menu/sate-sumsum-rica.webp', price: 'Rp 65.000', desc: 'Tulang sumsum kambing bumbu rica pedas manis · 1 porsi', status: 'READY', info: 'Tulang sumsum kambing pilihan dimasak dengan bumbu rempah rica-rica. Sumsumnya biasanya diseruput langsung dari tulang.' },
-        { group: 'Masakan kambing', name: 'Sumsum segar', img: 'assets/img/menu/sate-sumsum-segar.webp', price: 'Rp 65.000', desc: 'Tulang sumsum kambing berkuah kaldu · 1 porsi', status: 'HABIS', info: 'Tulang sumsum kambing yang direbus dan disajikan dengan kuah kaldu gurih.' },
+        { group: 'Masakan kambing', name: 'Sumsum rica', price: 'Rp 65.000', desc: 'Tulang sumsum kambing bumbu rica pedas manis · 1 porsi', status: 'READY', info: 'Tulang sumsum kambing pilihan dimasak dengan bumbu rempah rica-rica. Sumsumnya biasanya diseruput langsung dari tulang.' },
+        { group: 'Masakan kambing', name: 'Sumsum segar', price: 'Rp 65.000', desc: 'Tulang sumsum kambing berkuah kaldu · 1 porsi', status: 'HABIS', info: 'Tulang sumsum kambing yang direbus dan disajikan dengan kuah kaldu gurih.' },
         { group: 'Masakan kambing', name: 'Buntel masak', price: 'Rp 65.000', desc: 'Daging kambing cincang dimasak bumbu merah & kecap · 1 porsi', status: 'READY', info: 'Daging buntel yang tidak dibakar, tetapi dimasak dengan bumbu merah dan kecap manis sehingga rasanya manis gurih.' },
         { group: 'Masakan kambing', name: 'Garang masak buntel', price: 'Rp 65.000', desc: 'Buntel dimasak bumbu garang · 1 porsi', status: 'BELUM', info: 'Daging buntel yang dimasak dengan bumbu garang khas warung ini. Tanyakan tingkat pedasnya ke penjual.' },
-        { group: 'Masakan kambing', name: 'Tongseng', img: 'assets/img/menu/sate-tongseng-kambing.webp', price: 'Rp 55.000', desc: 'Daging kambing muda bumbu rempah manis gurih · 1 porsi', status: 'READY', info: 'Daging kambing muda dimasak dengan bumbu rempah dan kecap, kuahnya mirip gulai tetapi lebih encer, rasanya manis gurih.' },
+        { group: 'Masakan kambing', name: 'Tongseng', price: 'Rp 55.000', desc: 'Daging kambing muda bumbu rempah manis gurih · 1 porsi', status: 'READY', info: 'Daging kambing muda dimasak dengan bumbu rempah dan kecap, kuahnya mirip gulai tetapi lebih encer, rasanya manis gurih.' },
         { group: 'Masakan kambing', name: 'Garang masak', price: 'Rp 55.000', desc: 'Daging kambing dibakar setengah matang lalu dimasak bumbu tongseng · 1 porsi', status: 'READY', info: 'Daging kambing muda dibakar setengah matang terlebih dahulu, lalu dimasak dengan bumbu tongseng sehingga ada aroma bakarannya.' },
         { group: 'Masakan kambing', name: 'Gule masak', price: 'Rp 50.000', desc: 'Olahan kambing bumbu rempah & kecap manis · 1 porsi', status: 'READY', info: 'Campuran olahan kambing yang dimasak dengan bumbu rempah dan kecap manis.' },
         { group: 'Masakan kambing', name: 'Gule segar', price: 'Rp 40.000', desc: 'Jeroan kambing berkuah kaldu · 1 porsi', status: 'READY', info: 'Campuran jeroan kambing yang direbus dan disajikan dengan kuah kaldu.' },
@@ -129,60 +120,12 @@ window.SOLORASA_DATA = {
       address: 'Jl. Slamet Riyadi No. 103, Kauman, Pasar Kliwon, Surakarta', area: 'Pasar Kliwon', pos: [-7.5711875, 110.8244693],
       open: '06:00', close: '22:00', priceMin: 15000, priceMax: 30000, priceText: 'Rp 15.000 - 30.000',
       rating: '4,6', ratingCount: '871', cid: '5925342084454493296', phone: null,
-      img: 'assets/img/menu/ud-djaya-kopi-susu-djaya.webp', imgAlt: 'Segelas kopi susu UD Djaya',
+      img: 'assets/img/kopi-tubruk.webp', imgAlt: 'Secangkir kopi tubruk dengan gula', illus: true,
       source: 'Google Maps (alamat, rating); Dealls 25 Mei 2026 (jam, harga, menu)', porsi: '1 gelas / 1 porsi.',
       menu: [
-        { name: 'Kopi Susu Djaya', img: 'assets/img/menu/ud-djaya-kopi-susu-djaya.webp', price: null, desc: 'Kopi susu · 1 gelas', status: 'BELUM' },
-        { name: 'Es kopi tubruk', img: 'assets/img/menu/ud-djaya-kopi-tubruk.webp', price: null, desc: 'Kopi tubruk dingin · 1 gelas', status: 'BELUM' },
-        { name: 'Kaya toast', img: 'assets/img/menu/ud-djaya-kaya-toast.webp', price: null, desc: 'Roti panggang dengan selai kaya · 1 porsi', status: 'BELUM' },
-        { name: 'Kopi hitam sunkist', img: 'assets/img/menu/ud-djaya-kopi-hitam-sunkist.webp', price: null, desc: 'Kopi hitam dengan jeruk · 1 gelas', status: 'BELUM' },
-        { name: 'Merona', img: 'assets/img/menu/ud-djaya-merona.webp', price: null, desc: 'Minuman; tanyakan isinya ke penjual · 1 gelas', status: 'BELUM' },
-        { name: 'Quesadilla', img: 'assets/img/menu/ud-djaya-quesadilla.webp', price: null, desc: 'Tortila isi keju panggang · 1 porsi', status: 'BELUM' }
-      ]
-    },
-    /* Tempat baru 29 Nov 2026: rating & cid Google Maps belum dicatat; pos perkiraan dari alamat. */
-    {
-      id: 'dawet-bu-dermi', name: 'Es Dawet Telasih Bu Dermi', category: 'Jajanan', label: 'Legend', dish: 'Dawet telasih',
-      desc: 'Es dawet telasih legendaris di dalam Pasar Gede: dawet, biji selasih, ketan hitam, dan santan.',
-      address: 'Pasar Gede Hardjonagoro (dekat pintu utara), Jl. Urip Sumoharjo, Sudiroprajan, Jebres, Surakarta', area: 'Jebres', pos: [-7.5687, 110.8312],
-      open: '08:00', close: '15:00', priceMin: 13000, priceMax: 15000, priceText: 'Rp 13.000 - 15.000',
-      rating: null, ratingCount: null, cid: null, phone: null,
-      img: 'assets/img/menu/dawet-es-dawet-telasih.webp', imgAlt: 'Semangkuk es dawet telasih Bu Dermi',
-      source: 'RRI Surakarta Mar 2026 (jam, lokasi); Jawapos (harga)', porsi: '1 mangkuk.',
-      menu: [
-        { name: 'Es dawet telasih', img: 'assets/img/menu/dawet-es-dawet-telasih.webp', price: 'Rp 13.000', desc: 'Dawet, biji selasih, santan, gula · 1 mangkuk (bungkus Rp 15.000)', status: 'READY', info: 'Minuman khas Pasar Gede: cendol tepung beras, biji selasih (telasih), ketan hitam, dan tape, disiram santan dan sirup gula.' },
-        { name: 'Es dawet telasih durian', img: 'assets/img/menu/dawet-es-dawet-telasih-durian.webp', price: null, desc: 'Es dawet telasih dengan tambahan durian · 1 mangkuk', status: 'BELUM' },
-        { name: 'Es gempol pleret', img: 'assets/img/menu/dawet-es-gempol-pleret.webp', price: null, desc: 'Gempol dan pleret tepung beras dengan santan · 1 mangkuk', status: 'BELUM' }
-      ]
-    },
-    {
-      id: 'loske-coffee', name: 'Loske Coffee', category: 'Coffee Shop', label: 'Kopi', dish: 'Kopi & kue',
-      desc: 'Coffee shop di Jl. Teuku Umar dengan menu andalan Los Leboys dan aneka kue.',
-      address: 'Jl. Teuku Umar No. 50, Keprabon, Banjarsari, Surakarta', area: 'Keprabon', pos: [-7.5679, 110.8233],
-      open: '08:00', close: '22:00', priceMin: 20000, priceMax: 40000, priceText: 'Rp 20.000 - 40.000',
-      rating: null, ratingCount: null, cid: null, phone: null,
-      img: 'assets/img/menu/loske-los-leboys.webp', imgAlt: 'Segelas Los Leboys, minuman andalan Loske Coffee',
-      source: 'Kompas (alamat); Dealls Mei 2026 (jam, harga); Jawapos (menu)', porsi: '1 gelas / 1 porsi.',
-      menu: [
-        { name: 'Los Leboys', img: 'assets/img/menu/loske-los-leboys.webp', price: null, desc: 'Minuman andalan; varian creamy, original, cokelat · 1 gelas', status: 'BELUM' },
-        { name: 'Cappuccino', img: 'assets/img/menu/loske-cappucino.webp', price: null, desc: 'Espresso dengan susu berbusa · 1 gelas', status: 'BELUM' },
-        { name: 'Dirty latte', img: 'assets/img/menu/loske-dirty-latte.webp', price: null, desc: 'Espresso dituang di atas susu dingin · 1 gelas', status: 'BELUM' },
-        { name: 'Libidream', img: 'assets/img/menu/loske-libidream.webp', price: null, desc: 'Minuman; tanyakan isinya ke penjual · 1 gelas', status: 'BELUM' },
-        { name: 'Cheesecake', img: 'assets/img/menu/loske-cheesecake.webp', price: null, desc: 'Kue keju · 1 potong', status: 'BELUM' }
-      ]
-    },
-    {
-      id: 'abb-ums', name: 'ABB Ayam Bumbu Bebek', category: 'Makanan Berat', label: 'Murah', dish: 'Ayam bumbu hitam',
-      desc: 'Ayam goreng bumbu hitam ala bebek dekat kampus UMS, harga ramah mahasiswa.',
-      address: 'Jl. Garuda Mas, Gonilan, Kartasura, Sukoharjo (dekat kampus UMS)', area: 'Kartasura', pos: [-7.5555, 110.7716],
-      open: '11:00', close: '22:30', priceMin: 10000, priceMax: 10000, priceText: 'mulai Rp 10.000',
-      rating: null, ratingCount: null, cid: null, phone: null,
-      img: 'assets/img/menu/abb-ayam-bumbu-bebek-kremesan.webp', imgAlt: 'Ayam bumbu bebek dengan kremesan dan nasi',
-      source: 'TikTok @plesirjoglosemar (jam, lokasi); Lemon8 (harga paket); cek ulang sebelum datang', porsi: '1 porsi.',
-      menu: [
-        { name: 'Ayam bumbu bebek kremesan', img: 'assets/img/menu/abb-ayam-bumbu-bebek-kremesan.webp', price: null, desc: 'Ayam goreng bumbu hitam dengan kremesan · 1 porsi', status: 'BELUM' },
-        { name: 'Ayam bumbu rendang', img: 'assets/img/menu/abb-ayam-bumbu-rendang.webp', price: null, desc: 'Ayam goreng bumbu rendang · 1 porsi', status: 'BELUM' },
-        { name: 'Nasi kulit goreng bumbu rendang', img: 'assets/img/menu/abb-nasi-kulit-goreng-bumbu-rendang.webp', price: null, desc: 'Nasi dengan kulit ayam goreng bumbu rendang · 1 porsi', status: 'BELUM' }
+        { name: 'Kopi Susu Djaya', price: null, desc: 'Kopi susu · 1 gelas', status: 'BELUM' },
+        { name: 'Es kopi tubruk', price: null, desc: 'Kopi tubruk dingin · 1 gelas', status: 'BELUM' },
+        { name: 'Kaya toast', price: null, desc: 'Roti panggang dengan selai kaya · 1 porsi', status: 'BELUM' }
       ]
     }
   ],

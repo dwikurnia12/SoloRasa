@@ -130,7 +130,7 @@ iframe.map-img { display: block; height: auto; aspect-ratio: 4 / 3; max-height: 
   transition: background-color var(--sr-dur) ease-out, transform var(--sr-dur) ease-out; }
 .sr-footer .sr-social a:hover { background: var(--sr-primary); color: #fff; transform: translateY(-2px); }
 /* Pita batik di atas footer, tampil juga di HP yang tidak punya sisi kosong */
-.sr-footer::before { content: ""; display: block; height: 56px; opacity: .45; background: url("../img/batik-parang.webp") center / 220px; /* ubin & opacity sama dengan latar halaman */ filter: brightness(0) invert(1); }
+.sr-footer::before { content: ""; display: block; height: 56px; opacity: .5; background: url("../img/batik-parang.webp") center / 112px; filter: brightness(0) invert(1); }
 .sr-bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030; background: var(--sr-card); border-top: 1px solid var(--sr-border);
   padding-bottom: env(safe-area-inset-bottom, 0px); }
 .sr-bottom-nav a { flex: 1; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
@@ -140,8 +140,7 @@ iframe.map-img { display: block; height: auto; aspect-ratio: 4 / 3; max-height: 
 
 /* Offcanvas filter: bawah di HP, kanan di desktop (ditentukan app.js) */
 .offcanvas { background: var(--sr-bg); }
-/* dua kelas agar mengalahkan .offcanvas.offcanvas-bottom Bootstrap (30vh); dvh = tinggi layar HP tanpa bilah alamat */
-.offcanvas.offcanvas-bottom { height: 92vh; height: 92dvh; border-radius: 20px 20px 0 0; }
+.offcanvas-bottom { height: 88vh; border-radius: 20px 20px 0 0; }
 
 /* Muncul saat di-scroll (app.js menambah .in); tanpa animasi bila pengguna memilih reduced motion */
 @media (prefers-reduced-motion: no-preference) {

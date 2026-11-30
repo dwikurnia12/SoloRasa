@@ -83,7 +83,7 @@
             <nav class="col-6 col-md-3" aria-label="Navigasi footer"><h2 class="h6 text-white">Navigasi</h2>
               <ul class="list-unstyled mb-0"><li><a href="jelajah.html">Jelajah kuliner</a></li><li><a href="peta.html">Peta</a></li><li><a ${filterLink}>Filter</a></li></ul></nav>
             <div class="col-6 col-md-3"><h2 class="h6 text-white">Bantuan</h2>
-              <p class="small mb-0">Harga, jam buka, dan stok bisa berubah sewaktu-waktu. Cek ulang ke penjual atau lewat Google Maps sebelum datang.</p></div>
+              <p class="small mb-0">Data masih contoh. Konfirmasi menu dan harga langsung ke penjual sebelum memesan.</p></div>
           </div>
           <hr class="border-light opacity-25">
           <dl class="sr-ident row row-cols-2 row-cols-md-5 g-3 small mb-3">
@@ -108,7 +108,7 @@
       <div class="body">
         <h3><a class="stretched-link text-reset text-decoration-none" href="detail.html?id=${p.id}">${esc(p.name)}</a></h3>
         <div class="small text-muted-sr">${esc(p.dish)}</div>
-        ${p.rating ? `<div class="small text-muted-sr d-flex align-items-center gap-1"><span class="rating">${icon('star', 15)} ${p.rating}</span> dari ${p.ratingCount} ulasan Google</div>` : ''}
+        <div class="small text-muted-sr d-flex align-items-center gap-1"><span class="rating">${icon('star', 15)} ${p.rating}</span> dari ${p.ratingCount} ulasan Google</div>
         <div class="small text-muted-sr d-flex align-items-center gap-1">${icon('wallet', 15)} ${esc(p.priceText)} / orang</div>
         <div class="small text-muted-sr d-flex align-items-center gap-1">${icon('pin', 15)} ${esc(p.area)}, Surakarta</div>
         <div class="small text-muted-sr d-flex align-items-center gap-1">${icon('clock', 15)} ${hours(p)} ${openTag(SR.isOpenAt(p.open, p.close, SR.nowWib()))}</div>
@@ -274,7 +274,7 @@
         <div class="row g-4">
           <div class="col-lg-8">
             <h1 class="mb-2">${esc(p.name)}</h1>
-            <p class="mb-1 text-muted-sr">${esc(p.dish)} · ${esc(p.label)}${p.rating ? ` · <span class="rating">${icon('star', 14)} ${p.rating}</span> (<a href="${SR.reviewUrl(p)}" target="_blank" rel="noopener">${p.ratingCount} ulasan Google</a>)` : ''}</p>
+            <p class="mb-1 text-muted-sr">${esc(p.dish)} · ${esc(p.label)} · <span class="rating">${icon('star', 14)} ${p.rating}</span> (<a href="${SR.reviewUrl(p)}" target="_blank" rel="noopener">${p.ratingCount} ulasan Google</a>)</p>
             <p class="small text-muted-sr">Jam buka ${hours(p)} ${openTag(open)}</p>
             <div class="d-flex flex-wrap gap-2 d-lg-none"><a class="btn btn-sr flex-fill" href="${SR.dirUrl(p)}" target="_blank" rel="noopener">${icon('nav', 18)} Petunjuk arah</a>
               ${p.phone ? `<a class="btn btn-sr-outline flex-fill" href="tel:${p.phone.replace(/\D/g, '')}">${icon('phone', 18)} Telepon</a>` : ''}</div>
@@ -289,7 +289,7 @@
             ${D.places.some(x => x !== p && x.category === p.category) ? `<a class="btn btn-sr-outline w-100 my-3" href="jelajah.html?kategori=${encodeURIComponent(p.category)}">${icon('search', 18)} Cari kuliner serupa</a>` : ''}
             <section class="panel mb-3"><h2 class="h4 h-ic">${icon('tag', 22)} Promo</h2><p class="mb-0 text-muted-sr">Belum ada promo terkonfirmasi. Hubungi penjual untuk info promo terbaru.</p></section>
             <section class="panel mb-3"><h2 class="h4 h-ic">${icon('alert', 22)} Informasi alergen</h2><p class="mb-0 text-muted-sr">Informasi alergen belum terkonfirmasi. Data kosong bukan berarti bebas alergen; tanyakan ke penjual sebelum memesan.</p></section>
-            <section class="panel" style="border-left:4px solid var(--sr-primary)"><h2 class="h4 h-ic">${icon('star', 22)} Poin, aturan, dan ulasan</h2><p class="mb-1">${p.rating ? `Rating ${p.rating} dari ${p.ratingCount} ulasan Google Maps (dicek ${esc(D.checkedAt)}).` : 'Rating Google Maps belum dicatat untuk tempat ini.'}</p><a class="btn btn-sr-outline mt-2" href="${SR.reviewUrl(p)}" target="_blank" rel="noopener">${icon('star', 18)} Baca ulasan di Google Maps</a></section>
+            <section class="panel" style="border-left:4px solid var(--sr-primary)"><h2 class="h4 h-ic">${icon('star', 22)} Poin, aturan, dan ulasan</h2><p class="mb-1">Rating ${p.rating} dari ${p.ratingCount} ulasan Google Maps (dicek ${esc(D.checkedAt)}).</p><a class="btn btn-sr-outline mt-2" href="${SR.reviewUrl(p)}" target="_blank" rel="noopener">${icon('star', 18)} Baca ulasan di Google Maps</a></section>
           </div>
           <aside class="col-lg-4"><div class="panel position-sticky" style="top:88px">
             <h2 class="h4 h-ic">${icon('info', 22)} Informasi tempat</h2>
@@ -396,9 +396,9 @@
       $('#p-status').textContent = list.length ? list.length + (state.pos ? ' tempat · urut: terdekat dari lokasimu (garis lurus)' : ' tempat · urut: sedang buka, lalu termurah') : 'Tidak ada tempat yang cocok. Ubah area atau matikan "Buka sekarang".';
       $('#p-list').innerHTML = list.map(p => `<li class="panel d-flex gap-3">
         <img src="${p.img}" alt="" width="96" height="96" style="width:96px;height:96px;object-fit:cover;border-radius:12px" loading="lazy">
-        <div class="flex-fill" style="min-width:0"><div class="d-flex justify-content-between gap-2"><h3 class="h5 mb-1">${esc(p.name)}</h3>${p.rating ? `<span class="rating small">${icon('star', 14)} ${p.rating}</span>` : ''}</div>
+        <div class="flex-fill" style="min-width:0"><div class="d-flex justify-content-between gap-2"><h3 class="h5 mb-1">${esc(p.name)}</h3><span class="rating small">${icon('star', 14)} ${p.rating}</span></div>
           <div class="small text-muted-sr">${esc(p.address)}</div>
-          <div class="small">${openTag(p.isOpen)} <span class="text-muted-sr">${hours(p)} · ${esc(p.priceText)}${p.rating ? ` · ${p.ratingCount} ulasan Google` : ''}${p.km == null ? '' : ` · <b>${SR.fmtKm(p.km)}</b>`}</span></div>
+          <div class="small">${openTag(p.isOpen)} <span class="text-muted-sr">${hours(p)} · ${esc(p.priceText)} · ${p.ratingCount} ulasan Google${p.km == null ? '' : ` · <b>${SR.fmtKm(p.km)}</b>`}</span></div>
           <div class="d-flex flex-wrap gap-2 mt-2"><a class="btn btn-sr btn-sm" href="${SR.dirUrl(p)}" target="_blank" rel="noopener">${icon('nav', 16)} Petunjuk arah</a><button class="btn btn-sr-outline btn-sm" type="button" data-map="${p.id}">${icon('map', 16)} Lihat di peta</button><a class="btn btn-sr-outline btn-sm" href="detail.html?id=${p.id}">${icon('utensils', 16)} Lihat menu dan harga</a></div></div></li>`).join('');
       const near = state.pos && window.L; // Leaflet gagal dimuat: tetap pakai peta Google
       $('#p-map').classList.toggle('d-none', !!near); $('#near-map').classList.toggle('d-none', !near);
