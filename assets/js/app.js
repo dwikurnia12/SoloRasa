@@ -47,25 +47,25 @@
   const hours = p => hhmm(p.open) + ' - ' + hhmm(p.close);
 
   /* ---------- kerangka bersama ---------- */
-  const navItems = [['index.html', 'Beranda', 'home', 'house'], ['jelajah.html', 'Jelajah', 'jelajah', 'compass'], ['peta.html', 'Peta', 'peta', 'map']];
+  const navItems = [['/', 'Beranda', 'home', 'house'], ['/jelajah', 'Jelajah', 'jelajah', 'compass'], ['/peta', 'Peta', 'peta', 'map']];
   const current = page === 'detail' ? 'jelajah' : page;
   const logo = (dark) => `<span class="sr-logo${dark ? ' dark' : ''}" aria-hidden="true">SR</span>`;
   const wordmark = '<span class="sr-wordmark"><span class="a">Solo</span><span class="b">Rasa</span></span>';
 
   const failed = !D || !SR || params.get('gagal') === '1'; // ?gagal=1 mensimulasikan data gagal dimuat (untuk uji tugas T7)
   // di Jelajah panel filternya ada di halaman ini: buka langsung agar filter yang aktif tidak hilang
-  const filterLink = page === 'jelajah' && !failed ? 'href="#filter" data-bs-toggle="offcanvas" role="button" aria-controls="filter"' : 'href="jelajah.html#filter"';
+  const filterLink = page === 'jelajah' && !failed ? 'href="#filter" data-bs-toggle="offcanvas" role="button" aria-controls="filter"' : 'href="/jelajah#filter"';
 
   function shell() {
     document.body.insertAdjacentHTML('afterbegin', `
       <a class="visually-hidden-focusable btn btn-sr m-2 position-absolute" href="#main">Lewati ke konten</a>
       <header class="sr-header">
         <div class="container-xl inner d-flex align-items-center gap-3">
-          <a class="sr-brand" href="index.html" aria-label="SoloRasa, ke Beranda">${logo()}${wordmark}</a>
+          <a class="sr-brand" href="/" aria-label="SoloRasa, ke Beranda">${logo()}${wordmark}</a>
           <nav class="sr-nav d-none d-md-flex gap-4 mx-auto" aria-label="Navigasi utama">
             ${navItems.map(([h, l, k]) => `<a href="${h}"${k === current ? ' aria-current="page"' : ''}>${l}</a>`).join('')}
           </nav>
-          <form class="d-none d-lg-flex" role="search" action="jelajah.html">
+          <form class="d-none d-lg-flex" role="search" action="/jelajah">
             <label class="visually-hidden" for="hdr-q">Cari makanan atau area</label>
             <input class="form-control" id="hdr-q" name="q" type="search" placeholder="Cari makanan atau area" style="width:264px">
           </form>
@@ -81,7 +81,7 @@
               <p class="mb-0">Jelajahi rasa, temukan cerita di setiap sudut Solo.</p>
             </div>
             <nav class="col-6 col-md-3" aria-label="Navigasi footer"><h2 class="h6 text-white">Navigasi</h2>
-              <ul class="list-unstyled mb-0"><li><a href="jelajah.html">Jelajah kuliner</a></li><li><a href="peta.html">Peta</a></li><li><a ${filterLink}>Filter</a></li></ul></nav>
+              <ul class="list-unstyled mb-0"><li><a href="/jelajah">Jelajah kuliner</a></li><li><a href="/peta">Peta</a></li><li><a ${filterLink}>Filter</a></li></ul></nav>
             <div class="col-6 col-md-3"><h2 class="h6 text-white">Bantuan</h2>
               <p class="small mb-0">Data masih contoh. Konfirmasi menu dan harga langsung ke penjual sebelum memesan.</p></div>
           </div>
@@ -106,7 +106,7 @@
     return `<div class="col"><article class="sr-card position-relative">
       <div class="position-relative"><img class="photo" src="${p.img}" alt="${esc(p.imgAlt)}" loading="lazy" width="640" height="400"><span class="tag">${esc(p.label)}</span>${p.illus ? '<span class="illus">Foto ilustrasi</span>' : ''}</div>
       <div class="body">
-        <h3><a class="stretched-link text-reset text-decoration-none" href="detail.html?id=${p.id}">${esc(p.name)}</a></h3>
+        <h3><a class="stretched-link text-reset text-decoration-none" href="/detail?id=${p.id}">${esc(p.name)}</a></h3>
         <div class="small text-muted-sr">${esc(p.dish)}</div>
         <div class="small text-muted-sr d-flex align-items-center gap-1"><span class="rating">${icon('star', 15)} ${p.rating}</span> dari ${p.ratingCount} ulasan Google</div>
         <div class="small text-muted-sr d-flex align-items-center gap-1">${icon('wallet', 15)} ${esc(p.priceText)} / orang</div>
@@ -119,7 +119,7 @@
   function errorState(title, body) {
     return `<section class="state" aria-live="polite"><div class="ring">${icon('alert', 32)}</div><h1 class="h2">${esc(title)}</h1>
       <p class="text-muted-sr">${esc(body)}</p><div class="d-grid gap-2 col-sm-8 mx-auto">
-      <button class="btn btn-sr" type="button" onclick="location.reload()">${icon('refresh', 18)} Coba lagi</button><a class="btn btn-sr-outline" href="index.html">${icon('house', 18)} Kembali ke beranda</a></div></section>`;
+      <button class="btn btn-sr" type="button" onclick="location.reload()">${icon('refresh', 18)} Coba lagi</button><a class="btn btn-sr-outline" href="/">${icon('house', 18)} Kembali ke beranda</a></div></section>`;
   }
 
   /* ---------- halaman ---------- */
@@ -141,7 +141,7 @@
         <div class="container-xl position-relative py-5"><div class="row"><div class="col-lg-6 py-lg-5">
           <h1>Jelajahi Kuliner Solo Tanpa Ribet</h1>
           <p class="fs-5">Cari makanan, harga, porsi, stok, dan informasi penting dalam satu tempat.</p>
-          <form class="d-flex flex-column flex-sm-row gap-2 mt-3" role="search" action="jelajah.html">
+          <form class="d-flex flex-column flex-sm-row gap-2 mt-3" role="search" action="/jelajah">
             <label class="visually-hidden" for="home-q">Cari makanan, tempat, atau area</label>
             <input class="form-control" id="home-q" name="q" type="search" placeholder="Cari makanan, tempat, atau area">
             <button class="btn btn-sr px-4 text-nowrap" type="submit">${icon('search', 18)} Cari kuliner</button>
@@ -150,12 +150,12 @@
         </div></div></div></section>
       <section class="container-xl py-5" aria-labelledby="h-kat"><h2 id="h-kat" class="mb-1">Mau makan apa?</h2>
         <p class="text-muted-sr mb-3">Pilih makanan khas Solo yang kamu cari.</p>
-        <ul class="cats list-unstyled">${D.places.filter((p, i) => D.places.findIndex(x => x.dish === p.dish) === i).map(p => `<li><a href="jelajah.html?q=${encodeURIComponent(p.dish)}"><img src="${p.img}" alt="" loading="lazy" width="128" height="128"><span>${esc(p.dish)}</span></a></li>`).join('')}</ul>
-        <ul class="picks list-unstyled" aria-label="Pilihan cepat">${picks.map(([href, t, d, img]) => `<li><a href="jelajah.html?${href}"><img src="${img}" alt="" loading="lazy" width="104" height="104"><b>${t}</b><span class="small text-muted-sr">${d}</span></a></li>`).join('')}</ul></section>
+        <ul class="cats list-unstyled">${D.places.filter((p, i) => D.places.findIndex(x => x.dish === p.dish) === i).map(p => `<li><a href="/jelajah?q=${encodeURIComponent(p.dish)}"><img src="${p.img}" alt="" loading="lazy" width="128" height="128"><span>${esc(p.dish)}</span></a></li>`).join('')}</ul>
+        <ul class="picks list-unstyled" aria-label="Pilihan cepat">${picks.map(([href, t, d, img]) => `<li><a href="/jelajah?${href}"><img src="${img}" alt="" loading="lazy" width="104" height="104"><b>${t}</b><span class="small text-muted-sr">${d}</span></a></li>`).join('')}</ul></section>
       <section class="py-5" aria-labelledby="h-pil"><div class="container-xl">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
           <div><h2 id="h-pil" class="mb-1">Pilihan Kuliner Solo</h2><p class="text-muted-sr mb-0">Legend, murah, dan favorit wisatawan.</p></div>
-          <div class="d-flex align-items-center gap-2"><a class="btn btn-sr-outline" href="jelajah.html">Lihat semua kuliner ${icon('arrow', 18)}</a>
+          <div class="d-flex align-items-center gap-2"><a class="btn btn-sr-outline" href="/jelajah">Lihat semua kuliner ${icon('arrow', 18)}</a>
             <button class="sr-arrow prev" type="button" data-scroll="-1" aria-label="Geser ke kuliner sebelumnya">${icon('arrow', 20)}</button>
             <button class="sr-arrow" type="button" data-scroll="1" aria-label="Geser ke kuliner berikutnya">${icon('arrow', 20)}</button></div></div>
         <div class="sr-carousel">${grid(D.places)}</div></div></section>
@@ -171,7 +171,7 @@
       <section class="container-xl py-5" aria-labelledby="h-peta"><h2 id="h-peta" class="mb-1">Temukan lokasi tempat makan</h2>
         <p class="text-muted-sr">Lihat rekomendasi tempat dan petunjuk arah dari lokasimu.</p>
         <iframe class="map-img mb-3" src="https://maps.google.com/maps?q=Surakarta&z=14&output=embed" title="Peta Kota Solo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="aspect-ratio:16/9"></iframe>
-        <a class="btn btn-sr" href="peta.html">${icon('map', 18)} Buka peta kuliner</a></section>`;
+        <a class="btn btn-sr" href="/peta">${icon('map', 18)} Buka peta kuliner</a></section>`;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) main.querySelectorAll('.hero-batik animate').forEach(a => a.remove()); // SMIL tidak ikut aturan CSS
     const row = main.querySelector('.sr-carousel > .row');
     main.querySelectorAll('[data-scroll]').forEach(b => b.addEventListener('click', () =>
@@ -192,7 +192,7 @@
     if (f.q) p.set('q', f.q); if (f.category !== 'Semua') p.set('kategori', f.category); if (f.area !== 'Semua') p.set('area', f.area);
     if (f.min != null) p.set('min', f.min); if (f.max != null) p.set('max', f.max); if (f.status !== 'Semua') p.set('status', f.status);
     if (f.promo) p.set('promo', '1'); if (f.openNow) p.set('buka', '1');
-    location.href = 'jelajah.html' + (p.toString() ? '?' + p : '');
+    location.href = '/jelajah' + (p.toString() ? '?' + p : '');
   }
 
   function jelajah(main) {
@@ -207,7 +207,7 @@
     const cats = ['Semua', ...D.categories.filter(c => c === f.category || D.places.some(p => SR.matchesCategory(p, c)))];
     main.innerHTML = `
       <div class="container-xl pt-4">
-        <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="index.html">Beranda</a></li><li class="breadcrumb-item active" aria-current="page">${filtered ? 'Hasil filter' : 'Jelajah'}</li></ol></nav>
+        <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="/">Beranda</a></li><li class="breadcrumb-item active" aria-current="page">${filtered ? 'Hasil filter' : 'Jelajah'}</li></ol></nav>
         <h1>${filtered ? 'Hasil Filter' : 'Jelajah Kuliner Solo'}</h1>
         <form class="d-flex gap-2 my-3" role="search" id="q-form">
           <label class="visually-hidden" for="q">Cari makanan, tempat, atau area</label>
@@ -221,7 +221,7 @@
         ${list.length ? grid(list) : `<section class="state panel"><div class="ring">${icon('searchx', 32)}</div><h2>Belum ada hasil yang cocok</h2>
           <p class="text-muted-sr">Coba kurangi filter atau ubah kata kunci pencarian.</p>
           <div class="d-grid gap-2 col-sm-8 mx-auto"><button class="btn btn-sr" type="button" data-bs-toggle="offcanvas" data-bs-target="#filter">${icon('filter', 18)} Ubah filter</button>
-          <a class="btn btn-sr-outline" href="jelajah.html">${icon('x', 18)} Hapus filter dan lihat semua</a></div></section>`}
+          <a class="btn btn-sr-outline" href="/jelajah">${icon('x', 18)} Hapus filter dan lihat semua</a></div></section>`}
       </div>
       <div class="offcanvas offcanvas-end" tabindex="-1" id="filter" aria-labelledby="filter-title">
         <div class="offcanvas-header"><h2 class="offcanvas-title h3" id="filter-title">Filter Kuliner</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button></div>
@@ -239,7 +239,7 @@
             <div class="small-note mt-2">Status menu terpisah dari jam operasional. "READY" tidak memuat menu yang belum dikonfirmasi penjual.</div></fieldset>
           <!-- switch "Sedang promo" disembunyikan sampai data promo ada (logic.js: !f.promo) -->
           <div class="form-check form-switch d-flex justify-content-between align-items-center ps-0"><label class="form-check-label" for="buka"><b>Buka sekarang</b><br><span class="small-note">Sesuai jam operasional hari ini (WIB)</span></label><input class="form-check-input ms-3" type="checkbox" role="switch" id="buka"${f.openNow ? ' checked' : ''}></div>
-          <div class="d-flex gap-2 mt-auto"><a class="btn btn-sr-outline flex-fill" href="jelajah.html">${icon('refresh', 18)} Reset filter</a><button class="btn btn-sr flex-fill" type="submit" id="apply">${icon('check', 18)} Terapkan filter</button></div>
+          <div class="d-flex gap-2 mt-auto"><a class="btn btn-sr-outline flex-fill" href="/jelajah">${icon('refresh', 18)} Reset filter</a><button class="btn btn-sr flex-fill" type="submit" id="apply">${icon('check', 18)} Terapkan filter</button></div>
         </form></div>`;
 
     $('#q-form').addEventListener('submit', e => { e.preventDefault(); writeFilters({ ...f, q: $('#q').value.trim() }); });
@@ -270,7 +270,7 @@
     const open = SR.isOpenAt(p.open, p.close, SR.nowWib());
     main.innerHTML = `
       <div class="container-xl pt-4">
-        <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="index.html">Beranda</a></li><li class="breadcrumb-item"><a href="jelajah.html">Jelajah</a></li><li class="breadcrumb-item active" aria-current="page">${esc(p.name)}</li></ol></nav>
+        <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="/">Beranda</a></li><li class="breadcrumb-item"><a href="/jelajah">Jelajah</a></li><li class="breadcrumb-item active" aria-current="page">${esc(p.name)}</li></ol></nav>
         <div class="row g-4">
           <div class="col-lg-8">
             <h1 class="mb-2">${esc(p.name)}</h1>
@@ -286,7 +286,7 @@
             ${p.menu[0].group ? [...new Set(p.menu.map(m => m.group))].map((g, i) => { const ms = p.menu.filter(m => m.group === g);
               return `<details class="menu-group"${i ? '' : ' open'}><summary>${esc(g)} (${ms.length} menu)</summary>${menuList(ms)}</details>`; }).join('') : menuList(p.menu)}
             <p class="small-note mt-3">Harga menu tanpa sumber ditulis “Tanya penjual”. Harga per orang ${esc(p.priceText)} dari ${esc(p.source)}.</p>
-            ${D.places.some(x => x !== p && x.category === p.category) ? `<a class="btn btn-sr-outline w-100 my-3" href="jelajah.html?kategori=${encodeURIComponent(p.category)}">${icon('search', 18)} Cari kuliner serupa</a>` : ''}
+            ${D.places.some(x => x !== p && x.category === p.category) ? `<a class="btn btn-sr-outline w-100 my-3" href="/jelajah?kategori=${encodeURIComponent(p.category)}">${icon('search', 18)} Cari kuliner serupa</a>` : ''}
             <section class="panel mb-3"><h2 class="h4 h-ic">${icon('tag', 22)} Promo</h2><p class="mb-0 text-muted-sr">Belum ada promo terkonfirmasi. Hubungi penjual untuk info promo terbaru.</p></section>
             <section class="panel mb-3"><h2 class="h4 h-ic">${icon('alert', 22)} Informasi alergen</h2><p class="mb-0 text-muted-sr">Informasi alergen belum terkonfirmasi. Data kosong bukan berarti bebas alergen; tanyakan ke penjual sebelum memesan.</p></section>
             <section class="panel" style="border-left:4px solid var(--sr-primary)"><h2 class="h4 h-ic">${icon('star', 22)} Poin, aturan, dan ulasan</h2><p class="mb-1">Rating ${p.rating} dari ${p.ratingCount} ulasan Google Maps (dicek ${esc(D.checkedAt)}).</p><a class="btn btn-sr-outline mt-2" href="${SR.reviewUrl(p)}" target="_blank" rel="noopener">${icon('star', 18)} Baca ulasan di Google Maps</a></section>
@@ -307,7 +307,7 @@
     const areas = ['Semua', ...new Set(D.places.flatMap(p => [p.category, p.area]))];
     main.innerHTML = `
       <div class="container-xl pt-4">
-        <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="index.html">Beranda</a></li><li class="breadcrumb-item active" aria-current="page">Peta</li></ol></nav>
+        <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="/">Beranda</a></li><li class="breadcrumb-item active" aria-current="page">Peta</li></ol></nav>
         <h1>Peta Kuliner Solo</h1>
         <div class="row g-4 mt-1">
           <div class="col-lg-7">
@@ -347,7 +347,7 @@
               <p class="small text-muted-sr">${SR.fmtMin(plan[0].arrive)} - ${SR.fmtMin(end)} · ±${Math.round((end - plan[0].arrive) / 6) / 10} jam · ${plan.length} tempat</p>
               <ol class="list-unstyled d-grid gap-2 mb-3">${plan.map(st => `${st.travel ? `<li class="small text-muted-sr ps-5">${icon('nav', 14)} ±${st.travel} menit perjalanan</li>` : ''}
                 <li class="d-flex gap-3 align-items-start"><span class="sr-logo flex-shrink-0" aria-hidden="true">${st.n}</span>
-                  <div><b>${SR.fmtMin(st.arrive)} - ${SR.fmtMin(st.leave)}</b> · <a href="detail.html?id=${st.p.id}">${esc(st.p.name)}</a>
+                  <div><b>${SR.fmtMin(st.arrive)} - ${SR.fmtMin(st.leave)}</b> · <a href="/detail?id=${st.p.id}">${esc(st.p.name)}</a>
                     <div class="small text-muted-sr">${esc(st.p.dish)} · ${esc(st.p.area)} · buka ${hours(st.p)}${st.openOk ? '' : ' · <b class="text-danger">tutup saat jam ini</b>'}</div></div></li>`).join('')}</ol>
               <div class="d-flex flex-wrap gap-2 mt-auto"><a class="btn btn-sr btn-sm" href="${SR.routeUrl(plan)}" target="_blank" rel="noopener">${icon('nav', 16)} Buka rute di Google Maps</a>
                 <button class="btn btn-sr-outline btn-sm" type="button" data-route-csv="${r.id}">${icon('download', 16)} Unduh CSV (Excel)</button></div>
@@ -385,7 +385,7 @@
       pins.clearLayers(); pinOf = {};
       L.circleMarker(state.pos, { radius: 9, color: '#fff', weight: 3, fillColor: '#1A73E8', fillOpacity: 1 }).bindTooltip('Lokasimu', { permanent: true, direction: 'top', offset: [0, -8] }).addTo(pins);
       list.forEach(p => { pinOf[p.id] = L.marker(p.pos, { alt: p.name, title: p.name }).addTo(pins)
-        .bindPopup(`<b>${esc(p.name)}</b><br>${esc(p.dish)} · ${SR.fmtKm(p.km)}<br><a href="detail.html?id=${p.id}">Lihat menu dan harga</a>`); });
+        .bindPopup(`<b>${esc(p.name)}</b><br>${esc(p.dish)} · ${SR.fmtKm(p.km)}<br><a href="/detail?id=${p.id}">Lihat menu dan harga</a>`); });
       lmap.invalidateSize();
       lmap.fitBounds([state.pos, ...list.slice(0, 3).map(p => p.pos)], { padding: [45, 45], maxZoom: 16, animate: false });
       if (list[0]) pinOf[list[0].id].openPopup();
@@ -399,7 +399,7 @@
         <div class="flex-fill" style="min-width:0"><div class="d-flex justify-content-between gap-2"><h3 class="h5 mb-1">${esc(p.name)}</h3><span class="rating small">${icon('star', 14)} ${p.rating}</span></div>
           <div class="small text-muted-sr">${esc(p.address)}</div>
           <div class="small">${openTag(p.isOpen)} <span class="text-muted-sr">${hours(p)} · ${esc(p.priceText)} · ${p.ratingCount} ulasan Google${p.km == null ? '' : ` · <b>${SR.fmtKm(p.km)}</b>`}</span></div>
-          <div class="d-flex flex-wrap gap-2 mt-2"><a class="btn btn-sr btn-sm" href="${SR.dirUrl(p)}" target="_blank" rel="noopener">${icon('nav', 16)} Petunjuk arah</a><button class="btn btn-sr-outline btn-sm" type="button" data-map="${p.id}">${icon('map', 16)} Lihat di peta</button><a class="btn btn-sr-outline btn-sm" href="detail.html?id=${p.id}">${icon('utensils', 16)} Lihat menu dan harga</a></div></div></li>`).join('');
+          <div class="d-flex flex-wrap gap-2 mt-2"><a class="btn btn-sr btn-sm" href="${SR.dirUrl(p)}" target="_blank" rel="noopener">${icon('nav', 16)} Petunjuk arah</a><button class="btn btn-sr-outline btn-sm" type="button" data-map="${p.id}">${icon('map', 16)} Lihat di peta</button><a class="btn btn-sr-outline btn-sm" href="/detail?id=${p.id}">${icon('utensils', 16)} Lihat menu dan harga</a></div></div></li>`).join('');
       const near = state.pos && window.L; // Leaflet gagal dimuat: tetap pakai peta Google
       $('#p-map').classList.toggle('d-none', !!near); $('#near-map').classList.toggle('d-none', !near);
       if (near) showNear(list); else if (list[0]) showMap(list[0]);
