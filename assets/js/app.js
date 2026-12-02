@@ -216,7 +216,7 @@
         </form>
         <div class="d-flex flex-wrap gap-2 mb-3" aria-label="Pilihan cepat">${quick.map(([l, , on], i) => `<button type="button" class="chip${on ? ' active' : ''}" data-quick="${i}" aria-pressed="${on}">${l}</button>`).join('')}</div>
         ${filtered ? `<div class="d-flex flex-wrap gap-2 mb-3" aria-label="Filter aktif">${chips.map(c => `<button type="button" class="chip active" data-remove="${c.key}" aria-label="Hapus filter ${esc(c.label)}">${esc(c.label)} ${icon('x', 16)}</button>`).join('')}</div>` : ''}
-        <h2 class="h3 mb-1">Temukan menu pilihanmu</h2>
+        <h2 class="h3 mb-1">Temukan Menu Pilihanmu</h2>
         <p class="small-note" aria-live="polite">${list.length} kuliner ditemukan · contoh data; konfirmasi harga dan ketersediaan ke penjual.</p>
         ${list.length ? grid(list) : `<section class="state panel"><div class="ring">${icon('searchx', 32)}</div><h2>Belum ada hasil yang cocok</h2>
           <p class="text-muted-sr">Coba kurangi filter atau ubah kata kunci pencarian.</p>
@@ -280,7 +280,7 @@
               ${p.phone ? `<a class="btn btn-sr-outline flex-fill" href="tel:${p.phone.replace(/\D/g, '')}">${icon('phone', 18)} Telepon</a>` : ''}</div>
             <img class="w-100 rounded-4 my-3" style="aspect-ratio:16/9;object-fit:cover;object-position:center 25%;height:auto;max-height:45vh" src="${p.hero || p.img}" alt="${esc(p.heroAlt || p.imgAlt)}" width="1280" height="720">
             ${p.illus ? '<p class="small-note">Foto ilustrasi, bukan foto dari tempat ini.</p>' : ''}
-            <h2 class="mt-4">Menu dan harga</h2>
+            <h2 class="mt-4">Menu dan Harga</h2>
             <p class="text-muted-sr mb-1">${esc(p.desc)}</p>
             <p class="small-note mb-0">Status READY/HABIS hanya contoh (9 Nov 2026), bukan stok sebenarnya. Porsi saji (contoh): ${esc(p.porsi)}</p>
             ${p.menu[0].group ? [...new Set(p.menu.map(m => m.group))].map((g, i) => { const ms = p.menu.filter(m => m.group === g);
@@ -292,7 +292,7 @@
             <section class="panel" style="border-left:4px solid var(--sr-primary)"><h2 class="h4 h-ic">${icon('star', 22)} Poin, aturan, dan ulasan</h2><p class="mb-1">Rating ${p.rating} dari ${p.ratingCount} ulasan Google Maps (dicek ${esc(D.checkedAt)}).</p><a class="btn btn-sr-outline mt-2" href="${SR.reviewUrl(p)}" target="_blank" rel="noopener">${icon('star', 18)} Baca ulasan di Google Maps</a></section>
           </div>
           <aside class="col-lg-4"><div class="panel position-sticky" style="top:88px">
-            <h2 class="h4 h-ic">${icon('info', 22)} Informasi tempat</h2>
+            <h2 class="h4 h-ic">${icon('info', 22)} Informasi Tempat</h2>
             <dl class="mb-3"><dt class="h-ic">${icon('pin', 16)} Alamat</dt><dd class="text-muted-sr">${esc(p.address)}</dd><dt class="h-ic">${icon('clock', 16)} Jam buka</dt><dd class="text-muted-sr">Setiap hari, ${hours(p)}</dd>
               ${p.phone ? `<dt class="h-ic">${icon('phone', 16)} Telepon</dt><dd class="text-muted-sr"><a href="tel:${p.phone.replace(/\D/g, '')}">${esc(p.phone)}</a> <span class="small">(dari Google Maps)</span></dd>` : ''}</dl>
             <div class="d-grid gap-2"><a class="btn btn-sr" href="${SR.dirUrl(p)}" target="_blank" rel="noopener">${icon('nav', 18)} Petunjuk arah</a>
